@@ -46,17 +46,30 @@ jobs:
           cat > jvm17.gradle <<'EOF'
           allprojects {
             afterEvaluate {
+              def androidExt = extensions.findByName("android")
+              if (androidExt != null) {
+                androidExt.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                androidExt.compileOptions.targetCompatibility = JavaVersion.VERSION_17
+              }
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = '17'
+                targetCompatibility = '17'
+              }
               tasks.configureEach {
-                if (name.toLowerCase().contains('kotlin')) {
-                  if (hasProperty('kotlinOptions')) {
-                    kotlinOptions.jvmTarget = '1.8'
-                  }
+                if (hasProperty('kotlinOptions')) {
+                  kotlinOptions.jvmTarget = '17'
                 }
               }
             }
           }
           EOF
           gradle -I jvm17.gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CASINO-MATH-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
         with:
           name: CASINO-MATH-APK
           path: app/build/outputs/apk/debug/app-debug.apk
