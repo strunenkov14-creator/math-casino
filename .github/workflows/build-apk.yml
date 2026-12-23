@@ -18,7 +18,7 @@ jobs:
           unzip -q CasinoMathAndroid_project_with_cloud_build-1.zip -d extracted
           ROOT=$(find extracted -name settings.gradle -type f -print -quit | xargs dirname)
           cp -a "$ROOT"/. .
-          find app -maxdepth 1 -name 'build.gradle*' -type f -exec sed -i 's/VERSION_1_8/VERSION_17/g' {} \;
+          find . -type f \( -name '*.gradle' -o -name '*.gradle.kts' \) -exec sed -i -e 's/VERSION_1_8/VERSION_17/g' -e 's/1\.8/17/g' {} +
 
       - name: Setup Java
         uses: actions/setup-java@v4
