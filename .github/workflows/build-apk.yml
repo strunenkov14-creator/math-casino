@@ -2,7 +2,7 @@ name: Build CASINO MATH APK
 
 on:
   workflow_dispatch:
-    push:
+  push:
     branches: [main]
 
 jobs:
