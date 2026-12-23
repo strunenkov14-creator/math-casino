@@ -45,15 +45,14 @@ jobs:
         run: |
           cat > jvm17.gradle <<'EOF'
           allprojects {
-            afterEvaluate {
-              tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                kotlinOptions.jvmTarget = '1.8'
+            tasks.configureEach {
+              if (it.class.name.contains('KotlinCompile')) {
+                it.kotlinOptions.jvmTarget = '17'
               }
             }
           }
           EOF
           gradle -I jvm17.gradle assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
