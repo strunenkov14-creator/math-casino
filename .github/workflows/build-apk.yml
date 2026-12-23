@@ -42,7 +42,18 @@ jobs:
           gradle-version: 8.9
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: |
+          cat > jvm17.gradle <<'EOF'
+          allprojects {
+            afterEvaluate {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = '17'
+                targetCompatibility = '17'
+              }
+            }
+          }
+          EOF
+          gradle -I jvm17.gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
